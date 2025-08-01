@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="icon" href="logo.png" type="image/png">
+  <title>Manga Transportes</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #fefdfa;
+      color: #333;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 20px;
+      background-color: #fefdfa;
+      position: relative;
+      z-index: 10;
+    }
+
+    header img {
+      height: 120px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+    }
+
+    nav a {
+      color: #000;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 20px;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #00c853;
+    }
+
+    nav a:last-child {
+      background-color: #00c853;
+      color: white;
+      padding: 6px 16px;
+      border-radius: 20px;
+      transition: background-color 0.3s ease;
+    }
+
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 35px;
+      height: 30px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      z-index: 100;
+    }
+
+    .menu-toggle .bar {
+      height: 4px;
+      width: 100%;
+      background-color: #333;
+      border-radius: 4px;
+      transition: all 0.3s ease;
+    }
+
+    .mobile-nav {
+      display: none;
+      flex-direction: column;
+      background-color: white;
+      position: absolute;
+      top: 100%;
+      right: 20px;
+      border-radius: 12px;
+      padding: 15px 20px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      animation: fadeIn 0.3s ease-in-out;
+      z-index: 99;
+    }
+
+    .mobile-nav.show {
+      display: flex;
+    }
+
+    .mobile-nav a {
+      padding: 10px;
+      font-size: 18px;
+      color: #333;
+      text-decoration: none;
+      font-weight: bold;
+      border-bottom: 1px solid #eee;
+      transition: color 0.2s ease;
+    }
+
+    .mobile-nav a:hover {
+      color: #00c853;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    section {
+      padding: 60px 20px;
+      max-width: 1100px;
+      margin: 60px auto;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    section.reveal {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    h2 {
+      font-size: 38px;
+      margin-bottom: 20px;
+    }
+
+    .sobre-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      align-items: flex-start;
+      justify-content: flex-start;
+    }
+
+    .sobre-container img {
+      width: 250px;
+      height: 250px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .sobre-texto {
+      max-width: 700px;
+    }
+
+    .sobre-texto h3 {
+      color: #fb8c00;
+      font-size: 20px;
+      margin-top: 0;
+    }
+
+    .frota-galeria {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    .frota-item {
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      padding: 15px;
+      width: 300px;
+      text-align: center;
+    }
+
+    .frota-item img {
+      max-width: 100%;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      transition: transform 0.4s ease;
+    }
+
+    .frota-item img:hover {
+      transform: scale(1.05);
+    }
+
+    .whatsapp-float {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background-color: #25D366;
+      color: white;
+      padding: 12px 16px;
+      border-radius: 50px;
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      font-weight: bold;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      z-index: 999;
+      transition: background 0.3s, transform 0.3s ease;
+    }
+
+    .whatsapp-float:hover {
+      background-color: #1ebd5b;
+      transform: scale(1.05);
+    }
+
+    .whatsapp-float img {
+      margin-right: 10px;
+    }
+
+    iframe {
+      width: 100%;
+      height: 400px;
+      border: 0;
+      border-radius: 12px;
+    }
+
+    footer {
+      background-color: #ff914d;
+      color: #000000;
+      text-align: center;
+      padding: 20px;
+      font-size: 14px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+
+    button[type="submit"] {
+      background-color: #00c853;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button[type="submit"]:hover {
+      background-color: #00b84f;
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: flex;
+      }
+
+      header {
+        flex-wrap: wrap;
+      }
+
+      header img {
+        height: 100px;
+      }
+
+      .sobre-container {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .sobre-texto {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="logo.png" alt="Logo Manga Transportes">
+    <button class="menu-toggle" onclick="toggleMenu()" aria-label="Abrir menu">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </button>
+    <nav>
+      <a href="#inicio">Início</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#frota">Frota</a>
+      <a href="#localizacao">Localização</a>
+      <a href="#contato">CONTATO</a>
+    </nav>
+    <div class="mobile-nav" id="mobileMenu">
+      <a href="#inicio" onclick="closeMenu()">Início</a>
+      <a href="#sobre" onclick="closeMenu()">Sobre</a>
+      <a href="#servicos" onclick="closeMenu()">Serviços</a>
+      <a href="#frota" onclick="closeMenu()">Frota</a>
+      <a href="#localizacao" onclick="closeMenu()">Localização</a>
+      <a href="#contato" onclick="closeMenu()">CONTATO</a>
+    </div>
+  </header>
+
+  <section id="sobre">
+    <h2>Sobre</h2>
+    <div class="sobre-container">
+      <img src="donos.jpg" alt="Foto dos fundadores">
+      <div class="sobre-texto">
+        <h3>Quem somos?</h3>
+        <p>Com mais de 15 anos de atuação, a Manga Transportes é uma empresa de microporte especializada no transporte rodoviário coletivo de passageiros sob regime de fretamento.<br>
+        Atuamos nos modais intermunicipal, interestadual e até internacional, sempre com foco em segurança, pontualidade e compromisso com o cliente.<br>
+        Nossa principal missão é oferecer um transporte digno e eficiente para trabalhadores rurais, como trabalhadores sazonais do campo e colaboradores temporários que atuam em cooperativas agroindustriais.<br>
+        Fundada por Irineu da Silva, a empresa tem como sócia sua esposa, Solange dos Reis da Silva, e juntos seguem à frente de um negócio familiar que cresce com responsabilidade e dedicação.<br>
+       </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="servicos">
+    <h2>Serviços</h2>
+    <p>Oferecemos transporte fretado para diversos segmentos:</p>
+    <ul>
+      <li>✔ Transporte de trabalhadores rurais como boias-frias</li>
+      <li>✔ Fretamento de trabalhadores temporários para cooperativas e indústrias</li>
+      <li>✔ Viagens intermunicipais e interestaduais</li>
+      <li>✔ Transporte para eventos</li>
+    </ul>
+  </section>
+
+  <section id="frota">
+    <h2>Nossa Frota</h2>
+    <div class="frota-galeria">
+      <div class="frota-item">
+        <img src="" alt="Veículo 1">
+        <p><strong>Modelo:</strong> Dublo</p>
+        <p><strong>Marca:</strong> Fiat</p>
+        <p><strong>Lugares:</strong> 9</p>
+      </div>
+      <div class="frota-item">
+        <img src="" alt="Veículo 2">
+        <p><strong>Modelo:</strong> Mascarello</p>
+        <p><strong>Marca:</strong> Volarie</p>
+        <p><strong>Lugares:</strong> 46</p>
+      </div>
+      <div class="frota-item">
+        <img src="" alt="Veículo 3">
+        <p><strong>Modelo:</strong> Mascarello</p>
+        <p><strong>Marca:</strong> Rottate</p>
+        <p><strong>Lugares:</strong> 30</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contato">
+    <h2>Contato</h2>
+    <p>Entre em contato para saber mais sobre nossos serviços ou solicitar um orçamento personalizado:</p>
+    <p><strong>Telefone/WhatsApp:</strong> <a href="https://wa.me/5544984385432" target="_blank">(44) 98438-5432</a></p>
+    <p><strong>Email:</strong> mangatransportes@gmail.com</p>
+
+    <form action="https://formsubmit.co/mangatransportes@gmail.com" method="POST">
+      <input type="hidden" name="_honey" style="display:none">
+      <input type="hidden" name="_captcha" value="false">
+      <label for="nome">Nome:</label>
+      <input type="text" id="nome" name="nome" required>
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" name="email" required>
+
+      <label for="mensagem">Mensagem:</label>
+      <textarea id="mensagem" name="mensagem" rows="5" required></textarea>
+
+      <button type="submit">Enviar</button>
+    </form>
+  </section>
+
+  <section id="localizacao">
+    <h2>Localização</h2>
+    <p>Estamos localizados na Rua Damião Albano de Farias, 571 – Brasilândia do Sul, PR.</p>
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3657.396928039961!2d-53.52860752557711!3d-23.55320407879924!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x948d36f41791fb2f%3A0xf41bc8dfc38aaef4!2sBrasil%C3%A2ndia%20do%20Sul%2C%20PR%2C%2087865-000!5e0!3m2!1spt-BR!2sbr!4v1719775234567!5m2!1spt-BR!2sbr" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </section>
+
+  <a class="whatsapp-float" href="https://wa.me/5544984385432" target="_blank">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" width="24" height="24">
+    Fale conosco
+  </a>
+
+  <footer>
+    &copy; 2025 Manga Transportes. Todos os direitos reservados.
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById('mobileMenu').classList.toggle('show');
+    }
+
+    function closeMenu() {
+      document.getElementById('mobileMenu').classList.remove('show');
+    }
+
+    window.addEventListener('scroll', () => {
+      const sections = document.querySelectorAll('section');
+      sections.forEach(section => {
+        const sectionTop = section.getBoundingClientRect().top;
+        if (sectionTop < window.innerHeight - 100) {
+          section.classList.add('reveal');
+        }
+      });
+    });
+
+    window.addEventListener('load', () => {
+      const sections = document.querySelectorAll('section');
+      sections.forEach(section => {
+        const sectionTop = section.getBoundingClientRect().top;
+        if (sectionTop < window.innerHeight - 100) {
+          section.classList.add('reveal');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
